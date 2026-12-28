@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <title>Preaching Archive — NTC Chapel Audio &amp; Transcripts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'system-ui', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            serif: ['ui-serif', 'Georgia', 'Cambria', '"Times New Roman"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F2F4F8;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-solid: #FFFFFF;
+      --bg-tray: #F4F6FA;
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-specular: rgba(255, 255, 255, 0.9);
+      --text-primary: #0F172A;
+      --text-secondary: #5B6476;
+      --text-muted: #8B95A5;
+      --accent: #2563EB;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04), 0 18px 44px rgba(15, 23, 42, 0.07);
+      --shadow-inset: inset 0 2px 6px rgba(15, 23, 42, 0.05);
+      --dock-bg: rgba(255, 255, 255, 0.82);
+      --dock-border: rgba(15, 23, 42, 0.1);
+      color-scheme: light;
+    }
+
+    html.dark {
+      --bg-canvas: #050814;
+      --bg-surface: rgba(18, 25, 48, 0.56);
+      --bg-surface-solid: #0D1326;
+      --bg-tray: rgba(8, 12, 26, 0.52);
+      --border-hairline: rgba(255, 255, 255, 0.11);
+      --border-specular: rgba(148, 184, 255, 0.22);
+      --text-primary: #F8FAFC;
+      --text-secondary: #A6B2C8;
+      --text-muted: #6C7A96;
+      --accent: #38BDF8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --shadow-inset: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+      --dock-bg: rgba(12, 16, 32, 0.72);
+      --dock-border: rgba(255, 255, 255, 0.14);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Ambient Mesh Background */
+    .ambient-mesh {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    html.dark .ambient-mesh::before {
+      content: '';
+      position: absolute;
+      inset: -15%;
+      background:
+        radial-gradient(ellipse 55% 42% at 15% 12%, rgba(37, 99, 235, 0.28), transparent 65%),
+        radial-gradient(ellipse 48% 38% at 85% 20%, rgba(124, 58, 237, 0.24), transparent 60%),
+        radial-gradient(ellipse 52% 45% at 50% 92%, rgba(14, 165, 233, 0.14), transparent 65%);
+      filter: blur(40px);
+    }
+    html:not(.dark) .ambient-mesh::before {
+      content: '';
+      position: absolute;
+      inset: -15%;
+      background:
+        radial-gradient(ellipse 50% 40% at 12% 8%, rgba(59, 130, 246, 0.10), transparent 65%),
+        radial-gradient(ellipse 45% 38% at 88% 15%, rgba(16, 185, 129, 0.08), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 55% 95%, rgba(249, 115, 22, 0.07), transparent 65%);
+      filter: blur(40px);
+    }
+
+    /* Core Glass Card */
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      border-radius: 28px;
+    }
+
+    .glass-tray {
+      background: var(--bg-tray);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-inset);
+      border-radius: 22px;
+    }
+
+    .glass-tile {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    html.dark .glass-tile {
+      background: rgba(24, 33, 62, 0.62);
+    }
+    .glass-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-specular);
+    }
+
+    .folder-glow-blue { filter: drop-shadow(0 14px 16px rgba(59, 130, 246, 0.42)); }
+    .folder-glow-green { filter: drop-shadow(0 14px 16px rgba(34, 197, 94, 0.38)); }
+    .folder-glow-orange { filter: drop-shadow(0 14px 16px rgba(249, 115, 22, 0.40)); }
+
+    /* Tactile Bar Chart Columns */
+    .bar-col {
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #60A5FA 0%, #2563EB 55%, rgba(37, 99, 235, 0.14) 100%);
+      box-shadow: 0 -2px 12px rgba(96, 165, 250, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .bar-col:hover, .bar-col.active {
+      filter: brightness(1.18);
+      transform: scaleY(1.04);
+      transform-origin: bottom;
+    }
+    html:not(.dark) .bar-col {
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 60%, rgba(37, 99, 235, 0.16) 100%);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+    }
+
+    /* Animated Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 26%; }
+      50% { height: 100%; }
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      height: 30%;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.72s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.56s ease-in-out 0.14s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.84s ease-in-out 0.28s infinite; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.62s ease-in-out 0.08s infinite; }
+
+    /* Rotating vinyl-like soft glow ring */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ring-spin {
+      animation: spinSlow 24s linear infinite;
+    }
+    .ring-paused {
+      animation-play-state: paused;
+    }
+
+    /* Indeterminate progress shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .progress-shimmer {
+      background: linear-gradient(90deg, #2563EB 0%, #38BDF8 35%, #A855F7 65%, #2563EB 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.2s linear infinite;
+    }
+
+    /* Floating Glass Bottom Dock */
+    .floating-dock {
+      background: var(--dock-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--dock-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Sleek Volume Slider */
+    input[type="range"].glass-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].glass-range::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    input[type="range"].glass-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      margin-top: -5px;
+    }
+    input[type="range"].glass-range::-moz-range-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    input[type="range"].glass-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border: none;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Modal Sheet / Scroll handling */
+    .viewer-sheet {
+      height: 100dvh;
+      overscroll-behavior: contain;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    /* Highlight marks for Clean Reader search */
+    mark.doc-hit {
+      background: rgba(250, 204, 21, 0.45);
+      color: inherit;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+    mark.doc-hit.doc-hit-active {
+      background: #F59E0B;
+      color: #050814;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
+
+    /* Touch hit area floor */
+    @media (pointer: coarse) {
+      .tap-target { min-width: 44px; min-height: 44px; }
+    }
+
+    /* Safe area spacing */
+    .safe-bottom-pad {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    .safe-top-pad {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .main-bottom-clearance {
+      padding-bottom: calc(156px + env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-300">
+  <!-- Ambient Background -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- Hidden Persistent HTML5 Audio Element (Never crossOrigin="anonymous" so Drive native streaming works!) -->
+  <audio id="globalAudio" preload="none"></audio>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 safe-top-pad main-bottom-clearance">
+
+    <!-- Top Glass Header -->
+    <header class="py-3 mb-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+      <button id="brandHomeBtn" class="flex items-center gap-3 text-left focus:outline-none tap-target group shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-lg sm:text-xl font-bold tracking-[-0.025em]" style="color:var(--text-primary)">Preaching Archive</h1>
+          <p class="text-[11px] font-medium tracking-wide uppercase" style="color:var(--text-muted)">NTC Chapel · 75 Public Files</p>
+        </div>
+      </button>
+
+      <!-- Live Search Bar -->
+      <div class="order-3 sm:order-2 w-full sm:flex-1 sm:max-w-md">
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color:var(--text-muted)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search speaker, scripture, date..." aria-label="Search sermons"
+            class="w-full h-11 pl-10 pr-4 rounded-2xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all"
+            style="background:var(--bg-surface);border:1px solid var(--border-hairline);color:var(--text-primary);backdrop-filter:blur(20px);" />
+        </div>
+      </div>
+
+      <!-- Theme Switch + Drive Link -->
+      <div class="order-2 sm:order-3 flex items-center gap-2 shrink-0">
+        <button id="themeToggleBtn" aria-label="Toggle dark and light theme"
+          class="tap-target h-11 px-3 rounded-2xl flex items-center gap-1.5 text-xs font-semibold transition-all hover:scale-105"
+          style="background:var(--bg-surface);border:1px solid var(--border-hairline);color:var(--text-primary);backdrop-filter:blur(20px);">
+          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span class="hidden md:inline dark:hidden">Light</span>
+          <span class="hidden md:dark:inline">Glass</span>
+        </button>
+
+        <a href="https://drive.google.com/drive/folders/1Fc3P8_N5au7IV-5ynEaplfqz-pTuHxFy" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 h-11 px-3.5 rounded-2xl text-xs font-semibold transition-all hover:scale-105"
+          style="background:var(--bg-surface);border:1px solid var(--border-hairline);color:var(--text-secondary);backdrop-filter:blur(20px);">
+          Drive
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- 1. Glassmorphic Dashboard Stats Bento Grid (3 Cards) -->
+    <section id="statsBento" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mb-6" aria-label="Archive statistics">
+      <!-- Card 1: Hero Timeline Bar Chart -->
+      <div class="glass-card p-5 sm:p-6 md:col-span-2 lg:col-span-6 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h2v8H3v-8zm6-4h2v12H9V9zm6-6h2v18h-2V3zm6 10h2v8h-2v-8z" />
+                </svg>
+              </span>
+              <span class="text-xs font-semibold tracking-wide" style="color:var(--text-secondary)">Archive Size &amp; Weekly Activity</span>
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span id="statTotalSize" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] tabular-nums" style="color:var(--text-primary)">1.44 GB</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 tabular-nums">75 Files</span>
+            </div>
+            <p id="barHoverHint" class="text-[11px] font-medium mt-1 tabular-nums" style="color:var(--text-muted)">Tap or hover a week bar to inspect</p>
+          </div>
+          <!-- Glowing 3D Vertical Bar Chart -->
+          <div class="w-40 sm:w-52 shrink-0">
+            <div id="weeklyBarChart" class="h-20 flex items-end justify-between gap-2 px-1"></div>
+            <div class="mt-2 h-2 border-t border-slate-500/30 flex justify-between px-1" aria-hidden="true">
+              <span class="w-px h-1.5 bg-slate-500/40"></span>
+              <span class="w-px h-1 bg-slate-500/25"></span>
+              <span class="w-px h-1.5 bg-slate-500/40"></span>
+              <span class="w-px h-1 bg-slate-500/25"></span>
+              <span class="w-px h-1.5 bg-slate-500/40"></span>
+              <span class="w-px h-1 bg-slate-500/25"></span>
+            </div>
+            <div id="weeklyBarLabels" class="flex justify-between text-[9px] font-semibold uppercase tracking-wider mt-0.5 tabular-nums" style="color:var(--text-muted)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Clean Transcripts Sparkline -->
+      <div class="glass-card p-5 sm:p-6 lg:col-span-3 flex flex-col justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </span>
+          <span class="text-xs font-semibold" style="color:var(--text-secondary)">Clean Docs</span>
+        </div>
+        <div class="my-2">
+          <svg viewBox="0 0 180 48" class="w-full h-11 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkGreen" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#34D399" stop-opacity="1" />
+              </linearGradient>
+              <filter id="glowGreen"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M2,36 C22,34 32,20 54,26 C76,32 92,16 114,22 C136,28 152,14 174,10" fill="none" stroke="url(#sparkGreen)" stroke-width="2.8" stroke-linecap="round" filter="url(#glowGreen)" />
+            <circle cx="174" cy="10" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="2.2" />
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <span class="text-2xl font-bold tabular-nums" style="color:var(--text-primary)">25</span>
+            <p class="text-[11px] font-medium" style="color:var(--text-muted)">Cleaned Google Docs</p>
+          </div>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">25 TXT</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Audio Recordings Sparkline -->
+      <div class="glass-card p-5 sm:p-6 lg:col-span-3 flex flex-col justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-violet-500/20 text-violet-400 flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            </svg>
+          </span>
+          <span class="text-xs font-semibold" style="color:var(--text-secondary)">Audio Recordings</span>
+        </div>
+        <div class="my-2">
+          <svg viewBox="0 0 180 48" class="w-full h-11 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkBlue" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#60A5FA" stop-opacity="1" />
+              </linearGradient>
+              <filter id="glowBlue"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M2,28 C26,12 42,32 68,24 C94,16 112,34 138,18 C156,8 164,14 174,16" fill="none" stroke="url(#sparkBlue)" stroke-width="2.8" stroke-linecap="round" filter="url(#glowBlue)" />
+            <circle cx="174" cy="16" r="5" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.2" />
+          </svg>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <span class="text-2xl font-bold tabular-nums" style="color:var(--text-primary)">25</span>
+            <p class="text-[11px] font-medium" style="color:var(--text-muted)">Sunday, Main &amp; Fasting</p>
+          </div>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400">MP3</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tactile "Archive Folders" Card (Shared Folders widget inspiration) -->
+    <section id="archiveFoldersCard" class="glass-card p-5 sm:p-6 mb-6" aria-label="Archive folders">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style="background:var(--bg-surface-solid);border:1px solid var(--border-hairline);box-shadow:0 4px 14px rgba(0,0,0,0.08);">
+            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] truncate" style="color:var(--text-primary)">Archive Folders</h2>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.08em]" style="color:var(--text-muted)">3 Collections · 75 Public Files</p>
+          </div>
+        </div>
+
+        <!-- Segmented < > Folder Switcher -->
+        <div class="inline-flex rounded-2xl p-1 shrink-0" style="background:var(--bg-tray);border:1px solid var(--border-hairline);">
+          <button id="folderPrevBtn" aria-label="Previous folder" class="tap-target w-9 h-9 rounded-xl flex items-center justify-center transition-colors hover:bg-white/10" style="color:var(--text-primary)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="folderNextBtn" aria-label="Next folder" class="tap-target w-9 h-9 rounded-xl flex items-center justify-center transition-colors hover:bg-white/10" style="color:var(--text-primary)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recessed Inner Tray holding 3 Glossy 3D Folder Tiles -->
+      <div class="glass-tray p-3 sm:p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4" id="folderTilesGrid"></div>
+      </div>
+
+      <!-- Root Breadcrumb Clarification -->
+      <div class="mt-3 px-1 flex flex-wrap items-center gap-1.5 text-[11px] font-medium" style="color:var(--text-muted)">
+        <span class="font-semibold" style="color:var(--text-secondary)">Preaching Copy</span>
+        <span>contains 25 audio MP3s directly + 2 subfolders:</span>
+        <button data-jump-folder="docs" class="text-emerald-400 hover:underline font-semibold">Preaching Transcripts</button>
+        <span>&amp;</span>
+        <button data-jump-folder="txt" class="text-orange-400 hover:underline font-semibold">Transcripts</button>
+      </div>
+    </section>
+
+    <!-- 3. Filter Pills + Sort + Section Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter by service type">
+        <button data-filter="All" class="filter-pill px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button data-filter="Sunday Chapel" class="filter-pill px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button data-filter="Main Chapel" class="filter-pill px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button data-filter="Fasting Prayer" class="filter-pill px-4 h-9 rounded-full text-xs font-semibold whitespace-nowrap transition-all"></button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+        <span id="sectionCountLabel" class="text-xs font-semibold tabular-nums" style="color:var(--text-muted)">25 items</span>
+        <select id="sortSelect" aria-label="Sort items"
+          class="h-9 px-3 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+          style="background:var(--bg-surface);border:1px solid var(--border-hairline);color:var(--text-primary);">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="largest">Largest First</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active View Heading -->
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <h3 id="activeViewTitle" class="text-base sm:text-lg font-bold tracking-[-0.02em]" style="color:var(--text-primary)">All Audio Recordings (.mp3)</h3>
+      <span id="activeViewSubtitle" class="text-xs font-medium" style="color:var(--text-muted)">Preaching Copy</span>
+    </div>
+
+    <!-- Dynamic File / Service List Container -->
+    <div id="contentList" class="space-y-2.5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden glass-card p-10 text-center my-6">
+      <p class="text-base font-bold" style="color:var(--text-primary)">No matching sermons found</p>
+      <p class="text-xs mt-1" style="color:var(--text-muted)">Try a different date, speaker, scripture, or reset your filter pills.</p>
+      <button id="resetFiltersBtn" class="mt-4 h-10 px-5 rounded-full bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500 transition-colors">
+        Reset Filters
+      </button>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Glass Mini-Player Dock (above Bottom Nav) -->
+  <div id="miniPlayer" class="hidden fixed left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-[min(520px,calc(100vw-32px))] z-40 rounded-3xl overflow-hidden floating-dock cursor-pointer transition-all"
+    style="bottom: calc(82px + env(safe-area-inset-bottom));">
+    <div class="h-[2.5px] w-full bg-white/10">
+      <div id="miniProgressBar" class="h-full w-0 bg-gradient-to-r from-blue-400 via-violet-400 to-fuchsia-400 transition-[width] duration-150"></div>
+    </div>
+    <div class="px-3 py-2.5 flex items-center gap-3">
+      <div id="miniDisc" class="w-11 h-11 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-md">
+        <div class="flex items-end gap-[2px] h-4 text-white eq-container">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </div>
+      </div>
+      <div class="min-w-0 flex-1">
+        <p id="miniTitle" class="text-sm font-bold truncate" style="color:var(--text-primary)">Not Playing</p>
+        <p id="miniSubtitle" class="text-[11px] font-medium truncate tabular-nums" style="color:var(--text-muted)">Tap to expand player</p>
+      </div>
+      <button id="miniPlayBtn" aria-label="Play or pause audio" class="tap-target w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center shrink-0 shadow-md hover:scale-105 transition-transform">
+        <svg id="miniPlayIcon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="miniPauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+      </button>
+      <button id="miniNextBtn" aria-label="Next recording" class="tap-target w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:bg-white/10 transition-colors" style="color:var(--text-primary)">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Glass Pill Bottom Navigation Dock -->
+  <nav class="fixed left-1/2 -translate-x-1/2 z-40 floating-dock rounded-full px-2 py-1.5 flex items-center gap-1 sm:gap-2"
+    style="bottom: max(12px, env(safe-area-inset-bottom));" aria-label="Primary navigation">
+    <button data-nav="folders" class="nav-btn tap-target w-12 h-11 rounded-full flex flex-col items-center justify-center transition-all" aria-label="Folders">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+    </button>
+    <button data-nav="services" class="nav-btn tap-target w-12 h-11 rounded-full flex flex-col items-center justify-center transition-all" aria-label="All Services">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+    </button>
+    <!-- Center Glowing Now Playing Disc -->
+    <button id="dockNowPlayingBtn" aria-label="Open Audio Studio"
+      class="tap-target relative w-12 h-12 mx-1 rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-fuchsia-500 p-[2px] shadow-lg shadow-violet-500/35 hover:scale-105 transition-transform">
+      <div class="w-full h-full rounded-full bg-[#090D1F] flex items-center justify-center text-white overflow-hidden">
+        <div id="dockDiscEq" class="flex items-end gap-[2px] h-4 text-sky-300">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </div>
+      </div>
+    </button>
+    <button data-nav="audio" class="nav-btn tap-target w-12 h-11 rounded-full flex flex-col items-center justify-center transition-all" aria-label="Audio list">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+    </button>
+    <button data-nav="saved" class="nav-btn tap-target w-12 h-11 rounded-full flex flex-col items-center justify-center transition-all" aria-label="Saved sermons">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Universal Glassmorphic Viewer Sheet / Modal (Progress Overlay + Audio Studio + Video + Docs + TXT) -->
+  <div id="viewerBackdrop" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md"></div>
+  <section id="viewerSheet" role="dialog" aria-modal="true" aria-labelledby="viewerHeaderTitle"
+    class="viewer-sheet hidden fixed inset-0 z-50 flex flex-col bg-[#060916]/95 text-white overflow-hidden translate-y-full opacity-0">
+    <!-- Ambient Service-Tinted Radial Glow behind Viewer -->
+    <div id="viewerGlow" class="pointer-events-none absolute inset-0 opacity-75 transition-all duration-500"></div>
+
+    <!-- Viewer Persistent Top Header -->
+    <header class="relative z-10 shrink-0 px-4 sm:px-6 safe-top-pad pb-3 border-b border-white/10 backdrop-blur-xl bg-black/20">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-2.5">
+        <button id="viewerCloseBtn" aria-label="Minimize or close viewer"
+          class="tap-target w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <div class="min-w-0 flex-1 text-center">
+          <p id="viewerHeaderTitle" class="text-sm sm:text-base font-bold truncate">Sermon Viewer</p>
+          <p id="viewerHeaderMeta" class="text-[11px] font-medium text-white/65 truncate tabular-nums"></p>
+        </div>
+
+        <a id="viewerDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="tap-target inline-flex items-center gap-1.5 h-10 px-3.5 sm:px-4 rounded-full bg-white text-slate-950 text-xs font-bold shadow-lg hover:scale-105 transition-transform shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span id="viewerDownloadLabel">Download</span>
+        </a>
+      </div>
+
+      <!-- Sibling Format Switcher Pills (Jump between MP3 / Doc / TXT for same date) -->
+      <div id="viewerSiblingRow" class="max-w-5xl mx-auto mt-2.5 flex items-center justify-center gap-2 flex-wrap"></div>
+    </header>
+
+    <!-- Viewer Body (Progress Screen OR Active Viewer) -->
+    <div id="viewerBody" class="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-6 safe-bottom-pad"></div>
+  </section>
+
+  <!-- Hidden Local File Helpers -->
+  <input id="localAudioInput" type="file" accept="audio/*" class="hidden" />
+  <input id="localTextInput" type="file" accept=".txt,.doc,.docx" class="hidden" />
+  <input id="localVideoInput" type="file" accept="video/*" class="hidden" />
+
+  <script>
+    // =========================================================================
+    // 1. EXACT REAL DATASET — ALL 75 PUBLIC GOOGLE DRIVE FILES
+    // =========================================================================
+    const ROOT_FOLDER = {
+      id: '1Fc3P8_N5au7IV-5ynEaplfqz-pTuHxFy',
+      name: 'Preaching Copy'
+    };
+
+    const SUBFOLDERS = [
+      { id: '1HI2e9HEXhbMk0CXmB4lFjgW9VfkGmQgU', name: 'Preaching Transcripts', type: 'docs', accent: 'green', desc: 'Cleaned sermon Google Docs' },
+      { id: '1Ks759e8OHJpzEQlD-Leo63MuZ6UemB7W', name: 'Transcripts', type: 'txt', accent: 'orange', desc: 'Raw plain-text transcripts' }
+    ];
+
+    const AUDIO_FILES = [
+      { date:'01/12/2026', sortDate:'2026-12-01', service:'Main Chapel', name:'Copy of 01122026 main chapel.mp3', id:'16GdYVWkAEOmWP8Nte-_nIpuenzl73f6M', size:41401962 },
+      { date:'02/12/2026', sortDate:'2026-12-02', service:'Main Chapel', name:'Copy of 02122026 Main chapel.mp3', id:'1gIkKVQ79i2Zk9xRN8tuJQIKr9BOHk55K', size:39085242 },
+      { date:'03/12/2026', sortDate:'2026-12-03', service:'Main Chapel', name:'Copy of 03122026 main chapel.mp3', id:'1VxBzmSj36OauTFSIZguIV1jiJ-p1CWOJ', size:37427082 },
+      { date:'04/12/2026', sortDate:'2026-12-04', service:'Main Chapel', name:'Copy of 04122026 Main chapel.mp3', id:'1ZR32z7UOsxDSGMUfCzNwZBbKfqHSzV1l', size:42145194 },
+      { date:'06/12/2026', sortDate:'2026-12-06', service:'Sunday Chapel', name:'Copy of 06122026 Sunday.mp3', id:'1ev5NleNLx2cRe2CWuciNwOXmTsTacRHG', size:109729914 },
+      { date:'08/12/2026', sortDate:'2026-12-08', service:'Main Chapel', name:'Copy of 08122026 main chapel.mp3', id:'1jNuds-AlYQu22AC24OVm81YA1mvxeMaQ', size:37982154 },
+      { date:'09/12/2026', sortDate:'2026-12-09', service:'Main Chapel', name:'Copy of 09122026 main chapel.mp3', id:'1Ao9JbXJEc5qZ3Txtpm5Bp8RSVFxa8whQ', size:33750906 },
+      { date:'10/12/2026', sortDate:'2026-12-10', service:'Main Chapel', name:'Copy of 10122026 main chapel.mp3', id:'1gv8gw-aMdheotXVizUEhk4VaLZQrkKYr', size:42406266 },
+      { date:'11/11/2026', sortDate:'2026-11-11', service:'Main Chapel', name:'Copy of 11112026 Main chapel.mp3', id:'1UB5XCo3TxVNTQ3ygdrr5pJRswaZgwXts', size:33652122 },
+      { date:'11/12/2026', sortDate:'2026-12-11', service:'Main Chapel', name:'Copy of 11122026 main chapel.mp3', id:'1H49v3wYiN_nPU_BT7KpIBTtbPdHE7FXR', size:54629610 },
+      { date:'12/11/2026', sortDate:'2026-11-12', service:'Main Chapel', name:'Copy of 12112026 main chapel Pradeep sir.mp3', id:'1HUg8ejpnw7yA7M8Uva1ur-Q1ZOcPXx0W', size:41230266 },
+      { date:'13/12/2026', sortDate:'2026-12-13', service:'Sunday Chapel', name:'Copy of 13122026 sunday.mp3', id:'1NbRP3vEmZjCyyrqCwqBXLB-Kbs5S4KAo', size:149361114 },
+      { date:'14/12/2026', sortDate:'2026-12-14', service:'Main Chapel', name:'Copy of 14122026 main chapel.mp3', id:'1uNzGCEPy1pPM1pykd9QbLVjzfEDmWvev', size:41844138 },
+      { date:'15/11/2026', sortDate:'2026-11-15', service:'Sunday Chapel', name:'Copy of 15112026 Sunday.mp3', id:'16nfwVParVssZ7Tt85M0f4T7BB_ohkUZh', size:115983882 },
+      { date:'15/12/2026', sortDate:'2026-12-15', service:'Main Chapel', name:'Copy of 15122026 main chapel.mp3', id:'1X372ilrCdN6ldMCDE67NsjEAtF5ReHt_', size:42951930 },
+      { date:'17/12/2026', sortDate:'2026-12-17', service:'Main Chapel', name:'Copy of 17122026 main chapel.mp3', id:'18qkXxQoVhXxtqx4BsJK3Jl15hrWddzJn', size:39983706 },
+      { date:'20/11/2026', sortDate:'2026-11-20', service:'Main Chapel', name:'Copy of 20112026 Main Chapel.mp3', id:'1WpJe52CoWUNk7x3TVh4EiZ-Pu4zookjY', size:38591322 },
+      { date:'22/11/2026', sortDate:'2026-11-22', service:'Sunday Chapel', name:'Copy of 22112026 Sunday.mp3', id:'1dAoPQNWoieUv-GFcai3m27HlEWEdcYBM', size:101994186 },
+      { date:'23/11/2026', sortDate:'2026-11-23', service:'Main Chapel', name:'Copy of 23112026 Main chapel.mp3', id:'1ne7inf_YSLPQwdIHDlh-umhkO-2YPnxP', size:38158554 },
+      { date:'24/11/2026', sortDate:'2026-11-24', service:'Main Chapel', name:'Copy of 24112026 main chapel.mp3', id:'1KJTFz9NM_uT8xeFBvHDoMdovOK-JA4UW', size:42862554 },
+      { date:'25/11/2026', sortDate:'2026-11-25', service:'Main Chapel', name:'Copy of 25112026 main chapel.mp3', id:'1ERumyX_Lg3LKGZ4khm4E2S9S7jFSXqIN', size:41580714 },
+      { date:'26/11/2026', sortDate:'2026-11-26', service:'Main Chapel', name:'Copy of 26112026 main chapel.mp3', id:'1jxj1-oGUztrRSBitjflIdq-fPksUP-Oy', size:43020138 },
+      { date:'27/11/2026', sortDate:'2026-11-27', service:'Main Chapel', name:'Copy of 27112026 main chapel.mp3', id:'1oT_T84ILd02kVjbqqtQV3MmICxsz4NoR', size:37455306 },
+      { date:'29/11/2026', sortDate:'2026-11-29', service:'Sunday Chapel', name:'Copy of Sunday 29112026.mp3', id:'1SfYCH1mGqrf9NfXjU8KCeXOP3qxc8d5B', size:123783114 },
+      { date:'30/11/2026', sortDate:'2026-11-30', service:'Fasting Prayer', name:'Copy of Fasting Prayer 30112026.mp3', id:'1ww1mgObgMWwKuIxjaCELI88KGm57UGt3', size:83284026 }
+    ].map(f => ({ ...f, parentId: ROOT_FOLDER.id, type: 'audio', ext: 'mp3', mime: 'audio/mpeg' }));
+
+    const DOC_FILES = [
+      { date:'01/12/2026', sortDate:'2026-12-01', service:'Main Chapel', name:'1/12/2026 Main Chapel', id:'1sQYmRzPuQD85m3v06IPfpKXniA7nEbBvnNBL3bsZjYk', size:11340, speaker:'Brother John Paul', scripture:'Isaiah 41:8-16 (v. 10)' },
+      { date:'02/12/2026', sortDate:'2026-12-02', service:'Main Chapel', name:'02/12/2026 Main Chapel', id:'1qh47zDc32foFrGxgnQICr_93UZVRH7PFO-K62jo1H0s', size:9647, speaker:'Not stated', scripture:'Luke 19:1-10' },
+      { date:'03/12/2026', sortDate:'2026-12-03', service:'Main Chapel', name:'03/12/2026 Main Chapel', id:'1LgL0TWazQAmdbAO0ATalOdspRvuPhg7CCk3-f5J5afw', size:9929, speaker:'Not stated', scripture:'Matthew 6:1-4' },
+      { date:'04/12/2026', sortDate:'2026-12-04', service:'Main Chapel', name:'04/12/2026 Main Chapel', id:'1nePbSRqpSQTEjiu3NCrwVmP5Kco3oDF25nZe0q_5t_M', size:10206, speaker:'Brother Isaac Kishore', scripture:'Matthew 10:16, 28-31' },
+      { date:'06/12/2026', sortDate:'2026-12-06', service:'Sunday Chapel', name:'06/12/2026 Sunday Chapel', id:'1fOJMYhPvNaKjNivvue_dfMG0yNtNdV-aMhq25kyd46A', size:13815, speaker:'Not stated', scripture:'Luke 2:10-11' },
+      { date:'08/12/2026', sortDate:'2026-12-08', service:'Main Chapel', name:'08/12/2026 Main Chapel', id:'111BCiCafSZh1j-1lx5tWpOJcGYI5FVlTSqYT0deA8pY', size:10442, speaker:'Not stated', scripture:'James 1:2-8' },
+      { date:'09/12/2026', sortDate:'2026-12-09', service:'Main Chapel', name:'09/12/2026 Main Chapel', id:'1TrOvZa10W15FjmKWx6x-d3KdWR3BBdZp4SJ7c53m_3Y', size:10295, speaker:'Not stated', scripture:'Genesis 13:1-18' },
+      { date:'10/12/2026', sortDate:'2026-12-10', service:'Main Chapel', name:'10/12/2026 Main Chapel', id:'1-PWVH128ZiIZmxpJA_1ivEokZPAZPGCoWGxuS7ezryI', size:13558, speaker:'Not stated', scripture:'John 2:1-11' },
+      { date:'11/11/2026', sortDate:'2026-11-11', service:'Main Chapel', name:'11/11/2026 Main Chapel', id:'1TCbOkmq4NvDIOfk33bX4WUJIhfwtZAJpUiHcgd59s1A', size:6038, speaker:"Hopila Ma'am", scripture:'Proverbs 3:5-8' },
+      { date:'11/12/2026', sortDate:'2026-12-11', service:'Main Chapel', name:'11/12/2026 Main Chapel', id:'1Yh94bza4qpTeBNKIxi_UUJLy4wcHlwFgPLcE7-oI7EU', size:10260, speaker:'Not stated', scripture:'Romans 5:1-5' },
+      { date:'12/11/2026', sortDate:'2026-11-12', service:'Main Chapel', name:'12/11/2026 Main Chapel', id:'1zviDoctMXOcXjIeR9xA1BRGAKtpCCzj3HRTUWLQjsng', size:10586, speaker:'Pradip Emmanuel, sir', scripture:'Philemon' },
+      { date:'13/12/2026', sortDate:'2026-12-13', service:'Sunday Chapel', name:'13/12/2026 Sunday Chapel', id:'1rb0P9EsifntJJWQipGhIsEirdx0lYGL9qrIxPJ44SMs', size:12549, speaker:'Not stated', scripture:'Luke 1:26-56' },
+      { date:'14/12/2026', sortDate:'2026-12-14', service:'Main Chapel', name:'14/12/2026 Main Chapel', id:'1t4v6vSvGWw7Yue1M8Grfq-jqbdCKVFuUNqYJy0CDlac', size:9775, speaker:'Sister Chambadahun, Thaba', scripture:'Jeremiah 18:1-6' },
+      { date:'15/11/2026', sortDate:'2026-11-15', service:'Sunday Chapel', name:'15/11/2026 Sunday Chapel', id:'159Ga7f2Q4tfjWk74lhM2j_wshgEZig9zjaWz4DUIPvA', size:10066, speaker:'Brother Jeff', scripture:'Jonah 1-4' },
+      { date:'15/12/2026', sortDate:'2026-12-15', service:'Main Chapel', name:'15/12/2026 Main Chapel', id:'1XbTlP1C1_JnVcuBdafSCYFiAy9-SSa_J3AG1Z4t0-1c', size:11350, speaker:'Brother Stanley', scripture:'1 Thessalonians 1:2-7 (v. 5)' },
+      { date:'17/12/2026', sortDate:'2026-12-17', service:'Main Chapel', name:'17/12/2026 Main Chapel', id:'1T1lCxlFCF54NrsNJVHIE2YVs1Dm5ySIdracQoWIGx5A', size:10508, speaker:'Brother Anouk', scripture:'Matthew 2:1-12' },
+      { date:'20/11/2026', sortDate:'2026-11-20', service:'Main Chapel', name:'20/11/2026 Main Chapel', id:'1ygwLa7fybQKPsrp4klEbt9zSt4UohBlgldf6m4rJrPU', size:9323, speaker:'Dr. Joshua Mudlerisa', scripture:'Romans 12:1-2; 2 Chronicles 13' },
+      { date:'22/11/2026', sortDate:'2026-11-22', service:'Sunday Chapel', name:'22/11/2026 Sunday Chapel', id:'13EF9yb_Bu1bFnF9yyYGKwjIK12SAMjiZ6IY-Qq9MXG0', size:13383, speaker:'Dr. Joshua', scripture:'James 5:7-11' },
+      { date:'23/11/2026', sortDate:'2026-11-23', service:'Main Chapel', name:'23/11/2026 Main Chapel', id:'1AiOfiHg6sWgyEt1dqRV4pz4W9H2i616k1mwkeCHmtls', size:9926, speaker:'Not stated', scripture:'2 Chronicles 33:10-13' },
+      { date:'24/11/2026', sortDate:'2026-11-24', service:'Main Chapel', name:'24/11/2026 Main Chapel', id:'1iZFTP_Kkw62uXq74jeXChsDTcXKyz2nXno6PMFMLeaY', size:10170, speaker:'Not stated', scripture:'Philippians 1:27-30' },
+      { date:'25/11/2026', sortDate:'2026-11-25', service:'Main Chapel', name:'25/11/2026 Main Chapel', id:'1HoD7patF2y-KRGVbLrfNzfYuysBPd5wYHqHm2ax_3h8', size:11959, speaker:'Not stated', scripture:'Hebrews 12:1-3' },
+      { date:'26/11/2026', sortDate:'2026-11-26', service:'Main Chapel', name:'26/11/2026 Main Chapel', id:'1HZiV_-Qt4W_d9F-wLJeD1a2Hjz5m-UVvdI259LB-qEo', size:12594, speaker:'Not stated', scripture:'Genesis 39:1-5' },
+      { date:'27/11/2026', sortDate:'2026-11-27', service:'Main Chapel', name:'27/11/2026 Main Chapel', id:'1dtWrlSbjTcSvjWsf2YjAYIyGPIkaBOahEuzF14njuwo', size:11449, speaker:'Dr. Joshua', scripture:'Joshua 1:7-8' },
+      { date:'29/11/2026', sortDate:'2026-11-29', service:'Sunday Chapel', name:'29/11/2026 Sunday Chapel', id:'1WdVLMlbgmfBjvxUjsrzRt77vIpKaWOPhBGM41jWY2Vs', size:17059, speaker:'Dr. P. V. Joseph', scripture:'Romans 12:9-21' },
+      { date:'30/11/2026', sortDate:'2026-11-30', service:'Fasting Prayer', name:'30/11/2026 Fasting Prayer Chapel', id:'1S3iCQKO3H4Z_xSu6_knPZcQB8ix6ZYElf0uFL6UnA_c', size:18848, speaker:'Uncle George', scripture:'Matthew 5:10-12; Romans 8:28-29; 1 Peter 1:6-7; 2 Cor 12:7-10; James 1:2-4; 2 Cor 4:16-18' }
+    ].map(f => ({ ...f, parentId: '1HI2e9HEXhbMk0CXmB4lFjgW9VfkGmQgU', type: 'doc', ext: 'docx', mime: 'application/vnd.google-apps.document' }));
+
+    const TXT_FILES = [
+      { date:'01/12/2026', sortDate:'2026-12-01', service:'Main Chapel', name:'Copy of 01122026 main chapel.txt', id:'1ZmgqSY8TIpfoH3sTLUxTeZT2SNJnm-u9', size:24393 },
+      { date:'02/12/2026', sortDate:'2026-12-02', service:'Main Chapel', name:'Copy of 02122026 Main chapel.txt', id:'1cPTkSx8sP0iTw9boceQUMI0rJsffP0zv', size:16942 },
+      { date:'03/12/2026', sortDate:'2026-12-03', service:'Main Chapel', name:'Copy of 03122026 main chapel.txt', id:'1PN1PV7ZL0wWgGQHfJLqnnWL1XZ7JhWwi', size:19273 },
+      { date:'04/12/2026', sortDate:'2026-12-04', service:'Main Chapel', name:'Copy of 04122026 Main chapel.txt', id:'1-KYXOXkk7yKtpURxq2aHzeON0DhHvs5s', size:21712 },
+      { date:'06/12/2026', sortDate:'2026-12-06', service:'Sunday Chapel', name:'Copy of 06122026 Sunday.txt', id:'1gOPvwlGBWOaOnDho4w2amvtI143WaLBk', size:40753 },
+      { date:'08/12/2026', sortDate:'2026-12-08', service:'Main Chapel', name:'Copy of 08122026 main chapel.txt', id:'1qgXq9ln0jOV3PgO4rARYAhY1sh3OXrAW', size:20518 },
+      { date:'09/12/2026', sortDate:'2026-12-09', service:'Main Chapel', name:'Copy of 09122026 main chapel.txt', id:'1wii6VHCqEeYRhlg2IbqtBsVfNefUBsme', size:20293 },
+      { date:'10/12/2026', sortDate:'2026-12-10', service:'Main Chapel', name:'Copy of 10122026 main chapel.txt', id:'1g8og9yvqNDExEvNXczd6kDUNxs0sZCxu', size:28732 },
+      { date:'11/11/2026', sortDate:'2026-11-11', service:'Main Chapel', name:'Copy of 11112026 Main chapel.txt', id:'1eae6EwjIbdOMA3O6jvv0xIrOc8a-_rj8', size:28664 },
+      { date:'11/12/2026', sortDate:'2026-12-11', service:'Main Chapel', name:'Copy of 11122026 main chapel.txt', id:'1emAaRsaDtvCSVuNqAjGnOtm19DsvOw_6', size:31396 },
+      { date:'12/11/2026', sortDate:'2026-11-12', service:'Main Chapel', name:'Copy of 12112026 main chapel Pradeep sir.txt', id:'1cYs9mcwJUdFe3dEY22fr4xRLBDUtdEpI', size:21212 },
+      { date:'13/12/2026', sortDate:'2026-12-13', service:'Sunday Chapel', name:'Copy of 13122026 sunday.txt', id:'1y5WFd10A573vTFyiBM5_oWdniTAOcIc3', size:52914 },
+      { date:'14/12/2026', sortDate:'2026-12-14', service:'Main Chapel', name:'Copy of 14122026 main chapel.txt', id:'1n2pHHcYAVQIXBlfBXJTdK6gAtM_dsHO0', size:18985 },
+      { date:'15/11/2026', sortDate:'2026-11-15', service:'Sunday Chapel', name:'Copy of 15112026 Sunday.txt', id:'1T4-VL5QhjMoNDFQHXu4dc73ThTFqy37u', size:49973 },
+      { date:'15/12/2026', sortDate:'2026-12-15', service:'Main Chapel', name:'Copy of 15122026 main chapel.txt', id:'1aO5U-xq5qP2ObRkaYP1cCMYOfyj4EVFY', size:24850 },
+      { date:'17/12/2026', sortDate:'2026-12-17', service:'Main Chapel', name:'Copy of 17122026 main chapel.txt', id:'1sI5HksKHA23cZD7R1hV6h8NbMI-pmKEi', size:21702 },
+      { date:'20/11/2026', sortDate:'2026-11-20', service:'Main Chapel', name:'Copy of 20112026 Main Chapel.txt', id:'1Fa0lpfPw1GSIWlsEAGBJlIsazPZbWGy1', size:20658 },
+      { date:'22/11/2026', sortDate:'2026-11-22', service:'Sunday Chapel', name:'Copy of 22112026 Sunday.txt', id:'1Lp8jWB2vsLSY1CCsNU7ELn2dgkYI0vxQ', size:46429 },
+      { date:'23/11/2026', sortDate:'2026-11-23', service:'Main Chapel', name:'Copy of 23112026 Main chapel.txt', id:'1PKRvhh3nmqhoGXvkGAy9N1BHBxAIa50R', size:18093 },
+      { date:'24/11/2026', sortDate:'2026-11-24', service:'Main Chapel', name:'Copy of 24112026 main chapel.txt', id:'1fDr2jYhuo9HeSVj-K5qxnXWE0jJbfuHK', size:17883 },
+      { date:'25/11/2026', sortDate:'2026-11-25', service:'Main Chapel', name:'Copy of 25112026 main chapel.txt', id:'1XJ0RD9Ru4gQrhPUEqclp0dAmPo8O-OEb', size:26527 },
+      { date:'26/11/2026', sortDate:'2026-11-26', service:'Main Chapel', name:'Copy of 26112026 main chapel.txt', id:'1OOYjJnsos9kqCaBFNOcosZFrKwkrmZUE', size:23210 },
+      { date:'27/11/2026', sortDate:'2026-11-27', service:'Main Chapel', name:'Copy of 27112026 main chapel.txt', id:'1XgCuhw3-TXXy07A5jr2AEgX1Ckv8MGiS', size:24384 },
+      { date:'29/11/2026', sortDate:'2026-11-29', service:'Sunday Chapel', name:'Copy of Sunday 29112026.txt', id:'1hXBOZJc3yU_KXuWEhjZ6zJapxjXwqgub', size:57689 },
+      { date:'30/11/2026', sortDate:'2026-11-30', service:'Fasting Prayer', name:'Copy of Fasting Prayer 30112026.txt', id:'1dpNl3F8SJyxkieFPRQuqsaFdhEURr3ov', size:39786 }
+    ].map(f => ({ ...f, parentId: '1Ks759e8OHJpzEQlD-Leo63MuZ6UemB7W', type: 'txt', ext: 'txt', mime: 'text/plain' }));
+
+    // Cross-link speaker & scripture metadata by sortDate
+    const META_BY_DATE = {};
+    DOC_FILES.forEach(d => {
+      META_BY_DATE[d.sortDate] = { speaker: d.speaker, scripture: d.scripture, service: d.service, date: d.date };
+    });
+
+    const SERVICES_BY_DATE = {};
+    AUDIO_FILES.forEach(a => {
+      SERVICES_BY_DATE[a.sortDate] = {
+        sortDate: a.sortDate,
+        date: a.date,
+        service: a.service,
+        speaker: META_BY_DATE[a.sortDate]?.speaker || 'Not stated',
+        scripture: META_BY_DATE[a.sortDate]?.scripture || 'Scripture not listed',
+        audio: a,
+        doc: null,
+        txt: null
+      };
+    });
+    DOC_FILES.forEach(d => {
+      if (SERVICES_BY_DATE[d.sortDate]) SERVICES_BY_DATE[d.sortDate].doc = d;
+    });
+    TXT_FILES.forEach(t => {
+      if (SERVICES_BY_DATE[t.sortDate]) SERVICES_BY_DATE[t.sortDate].txt = t;
+    });
+
+    const ALL_FILES = [...AUDIO_FILES, ...DOC_FILES, ...TXT_FILES].map(f => ({
+      ...f,
+      speaker: META_BY_DATE[f.sortDate]?.speaker || 'Not stated',
+      scripture: META_BY_DATE[f.sortDate]?.scripture || 'Scripture not listed'
+    }));
+
+    const ALL_SERVICES = Object.values(SERVICES_BY_DATE);
+
+    // =========================================================================
+    // 2. STATE & CACHES
+    // =========================================================================
+    const STORAGE_KEYS = {
+      theme: 'ntc_glass_theme',
+      saved: 'ntc_glass_saved_dates'
+    };
+
+    const audioEl = document.getElementById('globalAudio');
+    const blobUrlCache = new Map(); // file.id -> objectUrl
+    const textCache = new Map();    // file.id -> raw text
+    let activeAbortCtrl = null;
+    let stallTimer = null;
+
+    const state = {
+      nav: 'folders', // 'folders' | 'services' | 'audio' | 'saved'
+      activeFolder: 'audio', // 'audio' | 'docs' | 'txt'
+      filterService: 'All',
+      sortBy: 'newest',
+      search: '',
+      savedDates: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.saved) || '[]')),
+      // Viewer
+      viewerOpen: false,
+      viewerFile: null,
+      viewerFallbackIframe: false,
+      docTab: 'clean', // 'clean' | 'preview'
+      readerFontSize: 16,
+      readerSerif: false,
+      // Audio Studio
+      currentTrack: null, // audio file object
+      isPlaying: false,
+      shuffle: false,
+      repeat: false,
+      speed: 1,
+      volume: 0.9,
+      muted: false,
+      audioError: false,
+      isDraggingRing: false
+    };
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatDisplayDate(sortDate) {
+      const [y, m, d] = sortDate.split('-');
+      return `${Number(d)} ${MONTHS[Number(m) - 1]} ${y}`;
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes) || 0;
+      if (n >= 1024 ** 3) return `${(n / 1024 ** 3).toFixed(2)} GB`;
+      if (n >= 1024 ** 2) return `${(n / 1024 ** 2).toFixed(1)} MB`;
+      if (n >= 1024) return `${Math.round(n / 1024)} KB`;
+      return `${n} B`;
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const total = Math.floor(sec);
+      const h = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const ss = String(s).padStart(2, '0');
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${ss}`;
+      return `${m}:${ss}`;
+    }
+
+    function getDownloadUrl(file) {
+      if (file.type === 'doc') return `https://docs.google.com/document/d/${encodeURIComponent(file.id)}/export?format=docx`;
+      return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(file.id)}&export=download&confirm=t`;
+    }
+
+    function getDriveViewUrl(file) {
+      if (file.type === 'doc') return `https://docs.google.com/document/d/${encodeURIComponent(file.id)}/view`;
+      return `https://drive.google.com/file/d/${encodeURIComponent(file.id)}/view`;
+    }
+
+    function getServicePalette(service) {
+      if (service === 'Sunday Chapel') {
+        return {
+          name: 'Sunday Chapel',
+          glow: 'radial-gradient(circle at 50% 24%, rgba(168,85,247,0.42), rgba(124,58,237,0.22) 38%, transparent 70%)',
+          grad: 'from-violet-500 to-fuchsia-600',
+          stroke: '#C084FC',
+          badge: 'bg-purple-500/20 text-purple-300 border-purple-400/25'
+        };
+      }
+      if (service === 'Fasting Prayer') {
+        return {
+          name: 'Fasting Prayer',
+          glow: 'radial-gradient(circle at 50% 24%, rgba(245,158,11,0.40), rgba(234,88,12,0.22) 38%, transparent 70%)',
+          grad: 'from-amber-500 to-orange-600',
+          stroke: '#FBBF24',
+          badge: 'bg-amber-500/20 text-amber-300 border-amber-400/25'
+        };
+      }
+      return {
+        name: 'Main Chapel',
+        glow: 'radial-gradient(circle at 50% 24%, rgba(56,189,248,0.36), rgba(37,99,235,0.22) 38%, transparent 70%)',
+        grad: 'from-sky-500 to-blue-600',
+        stroke: '#38BDF8',
+        badge: 'bg-sky-500/20 text-sky-300 border-sky-400/25'
+      };
+    }
+
+    function toggleSaveDate(sortDate) {
+      if (state.savedDates.has(sortDate)) state.savedDates.delete(sortDate);
+      else state.savedDates.add(sortDate);
+      localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify([...state.savedDates]));
+      renderContentList();
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD STATS & WEEKLY BAR CHART
+    // =========================================================================
+    function renderDashboardStats() {
+      const totalBytes = ALL_FILES.reduce((sum, f) => sum + (f.size || 0), 0);
+      document.getElementById('statTotalSize').textContent = formatBytes(totalBytes);
+
+      const weeks = [
+        { label: 'N2', full: 'Nov Wk 2', test: d => d >= '2026-11-08' && d <= '2026-11-14' },
+        { label: 'N3', full: 'Nov Wk 3', test: d => d >= '2026-11-15' && d <= '2026-11-21' },
+        { label: 'N4', full: 'Nov Wk 4', test: d => d >= '2026-11-22' && d <= '2026-11-30' },
+        { label: 'D1', full: 'Dec Wk 1', test: d => d >= '2026-12-01' && d <= '2026-12-07' },
+        { label: 'D2', full: 'Dec Wk 2', test: d => d >= '2026-12-08' && d <= '2026-12-14' },
+        { label: 'D3', full: 'Dec Wk 3', test: d => d >= '2026-12-15' && d <= '2026-12-21' }
+      ].map(w => {
+        const items = ALL_SERVICES.filter(s => w.test(s.sortDate));
+        const bytes = items.reduce((sum, s) => sum + (s.audio?.size || 0) + (s.doc?.size || 0) + (s.txt?.size || 0), 0);
+        return { ...w, count: items.length, bytes };
+      });
+
+      const maxCount = Math.max(1, ...weeks.map(w => w.count));
+      const chartEl = document.getElementById('weeklyBarChart');
+      const labelsEl = document.getElementById('weeklyBarLabels');
+      const hintEl = document.getElementById('barHoverHint');
+
+      chartEl.innerHTML = weeks.map((w, i) => {
+        const pct = Math.max(20, Math.round((w.count / maxCount) * 100));
+        return `<button data-wk="${i}" aria-label="${w.full}: ${w.count} services" class="bar-col flex-1 h-full focus:outline-none" style="height:${pct}%"></button>`;
+      }).join('');
+
+      labelsEl.innerHTML = weeks.map(w => `<span class="flex-1 text-center">${w.label}</span>`).join('');
+
+      chartEl.querySelectorAll('.bar-col').forEach(btn => {
+        const show = () => {
+          const w = weeks[Number(btn.dataset.wk)];
+          chartEl.querySelectorAll('.bar-col').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          hintEl.textContent = `${w.full}: ${w.count} services · ${formatBytes(w.bytes)}`;
+        };
+        btn.addEventListener('mouseenter', show);
+        btn.addEventListener('click', show);
+      });
+    }
+
+    // =========================================================================
+    // 5. GLOSSY 3D SVG FOLDERS (Shared Folders Widget Inspiration)
+    // =========================================================================
+    function getFolderSvg(color) {
+      const cfg = color === 'green'
+        ? { id: 'fG', top: '#86EFAC', bot: '#16A34A', back: '#15803D', cls: 'folder-glow-green' }
+        : color === 'orange'
+        ? { id: 'fO', top: '#FDBA74', bot: '#EA580C', back: '#C2410C', cls: 'folder-glow-orange' }
+        : { id: 'fB', top: '#93C5FD', bot: '#2563EB', back: '#1D4ED8', cls: 'folder-glow-blue' };
+      return `
+        <svg viewBox="0 0 64 52" class="w-12 h-10 sm:w-14 sm:h-11 ${cfg.cls}" aria-hidden="true">
+          <defs>
+            <linearGradient id="${cfg.id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cfg.top}" />
+              <stop offset="100%" stop-color="${cfg.bot}" />
+            </linearGradient>
+          </defs>
+          <path d="M4 11a5 5 0 015-5h14l5 6h27a5 5 0 015 5v26a5 5 0 01-5 5H9a5 5 0 01-5-5V11z" fill="${cfg.back}" />
+          <rect x="4" y="16" width="56" height="32" rx="6" fill="url(#${cfg.id})" />
+          <rect x="4" y="16" width="56" height="4" rx="2" fill="white" fill-opacity="0.32" />
+        </svg>
+      `;
+    }
+
+    function renderFolderTiles() {
+      const tiles = [
+        { key: 'audio', title: 'Preaching Copy', sub: '25 AUDIO FILES', color: 'blue' },
+        { key: 'docs', title: 'Preaching Transcripts', sub: '25 GOOGLE DOCS', color: 'green' },
+        { key: 'txt', title: 'Transcripts', sub: '25 TXT FILES', color: 'orange' }
+      ];
+      const grid = document.getElementById('folderTilesGrid');
+      grid.innerHTML = tiles.map(t => {
+        const isActive = state.nav === 'folders' && state.activeFolder === t.key;
+        return `
+          <button data-folder-key="${t.key}"
+            class="glass-tile p-4 sm:p-5 text-left flex flex-col justify-between min-h-[124px] focus:outline-none ${isActive ? 'ring-2 ring-blue-500/70' : ''}">
+            <div class="mb-4">${getFolderSvg(t.color)}</div>
+            <div>
+              <p class="text-sm sm:text-base font-bold tracking-[-0.02em] leading-snug" style="color:var(--text-primary)">${t.title}</p>
+              <p class="text-[10px] font-semibold uppercase tracking-[0.08em] mt-1 tabular-nums" style="color:var(--text-muted)">${t.sub}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-folder-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.nav = 'folders';
+          state.activeFolder = btn.dataset.folderKey;
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. MAIN LIST RENDERING (Folder Rows & Unified All Services)
+    // =========================================================================
+    function filterAndSortItems(items) {
+      const q = state.search.trim().toLowerCase();
+      let list = items.filter(item => {
+        if (state.filterService !== 'All' && item.service !== state.filterService) return false;
+        if (!q) return true;
+        const hay = `${item.date} ${formatDisplayDate(item.sortDate)} ${item.service} ${item.speaker || ''} ${item.scripture || ''} ${item.name || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (state.sortBy === 'oldest') return a.sortDate.localeCompare(b.sortDate);
+        if (state.sortBy === 'largest') {
+          const sa = a.size || (a.audio?.size || 0);
+          const sb = b.size || (b.audio?.size || 0);
+          return sb - sa;
+        }
+        return b.sortDate.localeCompare(a.sortDate);
+      });
+      return list;
+    }
+
+    function renderFilterPills() {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.textContent = key === 'Fasting Prayer' ? 'Fasting' : key.replace(' Chapel', '');
+        const active = state.filterService === key;
+        if (active) {
+          btn.style.background = 'linear-gradient(135deg, #3B82F6, #6366F1)';
+          btn.style.color = '#FFFFFF';
+          btn.style.border = '1px solid transparent';
+          btn.style.boxShadow = '0 4px 14px rgba(59,130,246,0.35)';
+        } else {
+          btn.style.background = 'var(--bg-surface)';
+          btn.style.color = 'var(--text-secondary)';
+          btn.style.border = '1px solid var(--border-hairline)';
+          btn.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    function renderNavState() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.nav;
+        btn.style.color = active ? '#FFFFFF' : 'var(--text-muted)';
+        btn.style.background = active ? 'rgba(255,255,255,0.14)' : 'transparent';
+      });
+      document.getElementById('archiveFoldersCard').classList.toggle('hidden', state.nav === 'services' || state.nav === 'saved');
+    }
+
+    function renderContentList() {
+      const container = document.getElementById('contentList');
+      const emptyEl = document.getElementById('emptyState');
+      const titleEl = document.getElementById('activeViewTitle');
+      const subEl = document.getElementById('activeViewSubtitle');
+
+      let html = '';
+      let count = 0;
+
+      if (state.nav === 'services' || state.nav === 'saved') {
+        let base = state.nav === 'saved'
+          ? ALL_SERVICES.filter(s => state.savedDates.has(s.sortDate))
+          : ALL_SERVICES;
+        const list = filterAndSortItems(base);
+        count = list.length;
+        titleEl.textContent = state.nav === 'saved' ? 'Saved Sermons' : 'All Chapel Services';
+        subEl.textContent = state.nav === 'saved' ? 'Bookmarked on this device' : 'Linked Audio + Doc + TXT';
+        html = list.map(renderUnifiedServiceCard).join('');
+      } else {
+        const mode = state.nav === 'audio' ? 'audio' : state.activeFolder;
+        const source = mode === 'docs' ? DOC_FILES : mode === 'txt' ? TXT_FILES : AUDIO_FILES;
+        const enriched = source.map(f => ({
+          ...f,
+          speaker: META_BY_DATE[f.sortDate]?.speaker || 'Not stated',
+          scripture: META_BY_DATE[f.sortDate]?.scripture || 'Scripture not listed'
+        }));
+        const list = filterAndSortItems(enriched);
+        count = list.length;
+
+        if (mode === 'docs') {
+          titleEl.textContent = 'Preaching Transcripts';
+          subEl.textContent = 'Google Docs · Cleaned';
+        } else if (mode === 'txt') {
+          titleEl.textContent = 'Raw Transcripts (.txt)';
+          subEl.textContent = 'Plain Text';
+        } else {
+          titleEl.textContent = 'Audio Recordings (.mp3)';
+          subEl.textContent = 'Preaching Copy';
+        }
+        html = list.map(renderFileRow).join('');
+      }
+
+      document.getElementById('sectionCountLabel').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      if (count === 0) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        container.innerHTML = html;
+      }
+
+      bindListActions(container);
+    }
+
+    function renderFileRow(file) {
+      const pal = getServicePalette(file.service);
+      const isSaved = state.savedDates.has(file.sortDate);
+      const isCurrentAudio = file.type === 'audio' && state.currentTrack?.id === file.id;
+      const badgeText = file.type === 'audio' ? 'MP3' : file.type === 'doc' ? 'DOC' : 'TXT';
+      const speaker = file.speaker && file.speaker !== 'Not stated' ? file.speaker : 'Speaker not stated';
+
+      return `
+        <div class="glass-tile px-3.5 py-3 flex items-center gap-3.5 group">
+          <button data-open-id="${file.id}" class="flex items-center gap-3.5 min-w-0 flex-1 text-left focus:outline-none">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${pal.grad} text-white flex items-center justify-center shrink-0 shadow-md">
+              ${isCurrentAudio && state.isPlaying
+                ? `<div class="flex items-end gap-[2px] h-4 eq-playing"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>`
+                : `<span class="text-[11px] font-bold tracking-wide">${badgeText}</span>`
+              }
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-bold truncate" style="color:var(--text-primary)">${escapeHtml(formatDisplayDate(file.sortDate))} · ${escapeHtml(file.service)}</p>
+              </div>
+              <p class="text-xs truncate mt-0.5" style="color:var(--text-secondary)">${escapeHtml(speaker)} <span class="opacity-45">•</span> ${escapeHtml(file.scripture)}</p>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="hidden sm:inline-block text-[11px] font-semibold tabular-nums mr-1.5" style="color:var(--text-muted)">${formatBytes(file.size)}</span>
+            <button data-save-date="${file.sortDate}" aria-label="${isSaved ? 'Remove bookmark' : 'Bookmark sermon'}"
+              class="tap-target w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-white/10 ${isSaved ? 'text-rose-400' : ''}" style="${isSaved ? '' : 'color:var(--text-muted)'}">
+              <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+            <a href="${getDownloadUrl(file)}" target="_blank" rel="noopener noreferrer" aria-label="Download original ${file.ext}"
+              class="tap-target w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-white/10" style="color:var(--text-secondary)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUnifiedServiceCard(s) {
+      const pal = getServicePalette(s.service);
+      const isSaved = state.savedDates.has(s.sortDate);
+      const speaker = s.speaker && s.speaker !== 'Not stated' ? s.speaker : 'Speaker not stated';
+
+      return `
+        <article class="glass-tile p-4 sm:p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide border ${pal.badge}">${escapeHtml(s.service)}</span>
+              <h4 class="text-base sm:text-lg font-bold tracking-[-0.02em] mt-1.5" style="color:var(--text-primary)">${escapeHtml(formatDisplayDate(s.sortDate))}</h4>
+              <p class="text-xs font-medium mt-0.5" style="color:var(--text-secondary)">${escapeHtml(speaker)} <span class="opacity-40">•</span> ${escapeHtml(s.scripture)}</p>
+            </div>
+            <button data-save-date="${s.sortDate}" aria-label="Bookmark service"
+              class="tap-target w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 ${isSaved ? 'text-rose-400' : ''}" style="${isSaved ? '' : 'color:var(--text-muted)'}">
+              <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </button>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-white/10 grid grid-cols-3 gap-2">
+            ${s.audio ? `<button data-open-id="${s.audio.id}" class="h-11 rounded-2xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 text-xs font-bold transition-colors flex flex-col items-center justify-center leading-tight"><span>MP3 Audio</span><span class="text-[10px] font-medium opacity-75 tabular-nums">${formatBytes(s.audio.size)}</span></button>` : ''}
+            ${s.doc ? `<button data-open-id="${s.doc.id}" class="h-11 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold transition-colors flex flex-col items-center justify-center leading-tight"><span>Clean Doc</span><span class="text-[10px] font-medium opacity-75 tabular-nums">${formatBytes(s.doc.size)}</span></button>` : ''}
+            ${s.txt ? `<button data-open-id="${s.txt.id}" class="h-11 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 text-xs font-bold transition-colors flex flex-col items-center justify-center leading-tight"><span>Raw TXT</span><span class="text-[10px] font-medium opacity-75 tabular-nums">${formatBytes(s.txt.size)}</span></button>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindListActions(container) {
+      container.querySelectorAll('[data-open-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const file = ALL_FILES.find(f => f.id === btn.dataset.openId);
+          if (file) openFileViewer(file);
+        });
+      });
+      container.querySelectorAll('[data-save-date]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          toggleSaveDate(btn.dataset.saveDate);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderNavState();
+      renderFolderTiles();
+      renderFilterPills();
+      renderContentList();
+    }
+
+    // =========================================================================
+    // 7. UNIVERSAL VIEWER + DOWNLOADING PROGRESS OVERLAY
+    // =========================================================================
+    function cancelActiveLoad() {
+      if (activeAbortCtrl) {
+        activeAbortCtrl.abort();
+        activeAbortCtrl = null;
+      }
+      clearTimeout(stallTimer);
+    }
+
+    function showViewerShell(file) {
+      state.viewerOpen = true;
+      state.viewerFile = file;
+      state.viewerFallbackIframe = false;
+      state.audioError = false;
+
+      const pal = getServicePalette(file.service);
+      document.getElementById('viewerGlow').style.background = pal.glow;
+      document.getElementById('viewerHeaderTitle').textContent = `${formatDisplayDate(file.sortDate)} · ${file.service}`;
+      const speaker = file.speaker && file.speaker !== 'Not stated' ? file.speaker : 'Speaker not stated';
+      document.getElementById('viewerHeaderMeta').textContent = `${speaker} • ${formatBytes(file.size)}`;
+
+      const dlBtn = document.getElementById('viewerDownloadBtn');
+      dlBtn.href = getDownloadUrl(file);
+      document.getElementById('viewerDownloadLabel').textContent =
+        file.type === 'doc' ? 'Download DOCX' :
+        file.type === 'txt' ? 'Download TXT' :
+        file.type === 'video' ? `Download ${file.ext.toUpperCase()}` : 'Download MP3';
+
+      // Sibling format switcher pills
+      const siblings = SERVICES_BY_DATE[file.sortDate];
+      const sibRow = document.getElementById('viewerSiblingRow');
+      if (siblings) {
+        const pills = [
+          siblings.audio && { f: siblings.audio, label: 'Audio' },
+          siblings.doc && { f: siblings.doc, label: 'Clean Doc' },
+          siblings.txt && { f: siblings.txt, label: 'Raw TXT' }
+        ].filter(Boolean);
+        sibRow.innerHTML = pills.map(p => `
+          <button data-sib-id="${p.f.id}" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all ${
+            p.f.id === file.id ? 'bg-white text-slate-950 shadow' : 'bg-white/10 text-white/75 hover:bg-white/20'
+          }">${p.label}</button>
+        `).join('');
+        sibRow.querySelectorAll('[data-sib-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = ALL_FILES.find(x => x.id === btn.dataset.sibId);
+            if (target && target.id !== state.viewerFile?.id) openFileViewer(target);
+          });
+        });
+      }
+
+      const backdrop = document.getElementById('viewerBackdrop');
+      const sheet = document.getElementById('viewerSheet');
+      backdrop.classList.remove('hidden');
+      sheet.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        sheet.classList.remove('translate-y-full', 'opacity-0');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeViewer() {
+      cancelActiveLoad();
+      state.viewerOpen = false;
+      const sheet = document.getElementById('viewerSheet');
+      sheet.classList.add('translate-y-full', 'opacity-0');
+      setTimeout(() => {
+        if (!state.viewerOpen) {
+          sheet.classList.add('hidden');
+          document.getElementById('viewerBackdrop').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }, 280);
+    }
+
+    function renderProgressScreen(file, statusLabel, pct, detailLabel = '') {
+      const pal = getServicePalette(file.service);
+      const body = document.getElementById('viewerBody');
+      const indeterminate = pct === null;
+      const clamped = indeterminate ? 38 : Math.max(0, Math.min(100, Math.round(pct)));
+
+      body.innerHTML = `
+        <div class="h-full min-h-[60vh] flex items-center justify-center">
+          <div class="w-full max-w-md rounded-3xl p-6 sm:p-7 text-center border border-white/15 bg-white/[0.06] backdrop-blur-2xl shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${pal.grad} flex items-center justify-center shadow-lg">
+              <span class="text-xs font-extrabold tracking-wider">${escapeHtml(file.ext.toUpperCase())}</span>
+            </div>
+            <h3 class="text-lg font-bold tracking-[-0.02em] truncate">${escapeHtml(file.name.replace(/^Copy of\s+/i, ''))}</h3>
+            <p id="progStatus" class="text-xs font-medium text-white/70 mt-1">${escapeHtml(statusLabel)}</p>
+
+            <div class="mt-5 mb-2 flex items-center justify-between text-xs font-semibold tabular-nums">
+              <span id="progDetail" class="text-white/60">${escapeHtml(detailLabel || formatBytes(file.size))}</span>
+              <span id="progPct" class="text-sky-300">${indeterminate ? 'Connecting...' : `${clamped}%`}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="progFill" class="h-full rounded-full ${indeterminate ? 'progress-shimmer' : 'bg-gradient-to-r from-blue-400 via-sky-400 to-violet-400'} transition-[width] duration-200" style="width:${clamped}%"></div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-2.5 flex-wrap">
+              <button id="progCancelBtn" class="tap-target h-10 px-5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">Cancel</button>
+              <a href="${getDownloadUrl(file)}" target="_blank" rel="noopener noreferrer"
+                class="tap-target inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-white text-slate-950 text-xs font-bold hover:scale-105 transition-transform">
+                Download Original (.${escapeHtml(file.ext)})
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('progCancelBtn')?.addEventListener('click', closeViewer);
+    }
+
+    function updateProgressDom(pct, statusLabel, detailLabel) {
+      const fill = document.getElementById('progFill');
+      if (!fill) return;
+      if (pct !== null) {
+        const c = Math.max(0, Math.min(100, Math.round(pct)));
+        fill.classList.remove('progress-shimmer');
+        fill.style.width = `${c}%`;
+        const pEl = document.getElementById('progPct');
+        if (pEl) pEl.textContent = `${c}%`;
+      }
+      if (statusLabel) {
+        const sEl = document.getElementById('progStatus');
+        if (sEl) sEl.textContent = statusLabel;
+      }
+      if (detailLabel) {
+        const dEl = document.getElementById('progDetail');
+        if (dEl) dEl.textContent = detailLabel;
+      }
+    }
+
+    async function openFileViewer(file) {
+      cancelActiveLoad();
+      showViewerShell(file);
+
+      if (file.type === 'audio') {
+        await loadAndPlayAudio(file);
+      } else if (file.type === 'video') {
+        await loadAndShowVideo(file);
+      } else if (file.type === 'doc') {
+        await loadAndShowDoc(file);
+      } else {
+        await loadAndShowTxt(file);
+      }
+    }
+
+    // =========================================================================
+    // 8. CUSTOM HTML5 AUDIO STUDIO & STREAM LOADER (Fixes image_0d3d59.png!)
+    // =========================================================================
+    async function loadAndPlayAudio(file, forceRetry = false) {
+      state.currentTrack = file;
+      state.audioError = false;
+      updateMiniPlayer();
+
+      // Instant replay from in-memory Blob cache
+      if (!forceRetry && blobUrlCache.has(file.id)) {
+        audioEl.src = blobUrlCache.get(file.id);
+        renderAudioStudio(file);
+        audioEl.play().catch(() => {});
+        return;
+      }
+
+      renderProgressScreen(file, 'Preparing audio stream...', 4, `0.0 MB / ${formatBytes(file.size)}`);
+      activeAbortCtrl = new AbortController();
+      const directUrl = getDownloadUrl(file);
+
+      try {
+        const res = await fetch(directUrl, { signal: activeAbortCtrl.signal });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || ct.includes('text/html') || !res.body) {
+          throw new Error('CORS or HTML gate');
+        }
+
+        const total = Number(res.headers.get('content-length')) || file.size;
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          const pct = total ? (received / total) * 100 : null;
+          updateProgressDom(pct, 'Downloading sermon audio...', `${formatBytes(received)} / ${formatBytes(total)}`);
+        }
+
+        const blob = new Blob(chunks, { type: 'audio/mpeg' });
+        const objUrl = URL.createObjectURL(blob);
+        blobUrlCache.set(file.id, objUrl);
+        audioEl.src = objUrl;
+        if (state.viewerOpen && state.viewerFile?.id === file.id) {
+          renderAudioStudio(file);
+        }
+        audioEl.playbackRate = state.speed;
+        audioEl.volume = state.muted ? 0 : state.volume;
+        audioEl.play().catch(() => {});
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        // Graceful native HTML5 cross-origin fallback (NO crossOrigin="anonymous"!)
+        updateProgressDom(null, 'Connecting directly to Google Drive stream...', formatBytes(file.size));
+        audioEl.removeAttribute('crossorigin');
+        audioEl.src = directUrl;
+        audioEl.playbackRate = state.speed;
+        audioEl.volume = state.muted ? 0 : state.volume;
+
+        setTimeout(() => {
+          if (state.viewerOpen && state.viewerFile?.id === file.id) {
+            renderAudioStudio(file);
+          }
+        }, 420);
+
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(() => {
+          if (state.currentTrack?.id === file.id && audioEl.readyState < 2) {
+            state.audioError = true;
+            if (state.viewerOpen && state.viewerFile?.id === file.id) renderAudioStudio(file);
+          }
+        }, 10000);
+
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    function getNeighborAudio(delta) {
+      if (!state.currentTrack) return null;
+      const idx = AUDIO_FILES.findIndex(f => f.id === state.currentTrack.id);
+      if (idx === -1) return null;
+      const next = (idx + delta + AUDIO_FILES.length) % AUDIO_FILES.length;
+      return AUDIO_FILES[next];
+    }
+
+    function renderAudioStudio(file) {
+      const pal = getServicePalette(file.service);
+      const prevTrack = getNeighborAudio(-1);
+      const nextTrack = getNeighborAudio(1);
+      const speaker = file.speaker && file.speaker !== 'Not stated' ? file.speaker : 'Speaker not stated';
+
+      const body = document.getElementById('viewerBody');
+
+      if (state.viewerFallbackIframe) {
+        body.innerHTML = `
+          <div class="max-w-3xl mx-auto flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white/70">Drive Fallback Player (on demand)</span>
+              <button id="backToStudioBtn" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">Back to Custom Player</button>
+            </div>
+            <div class="rounded-3xl overflow-hidden border border-white/15 bg-black/50 shadow-2xl">
+              <iframe src="https://drive.google.com/file/d/${encodeURIComponent(file.id)}/preview" allow="autoplay" class="w-full h-[260px]" frameborder="0"></iframe>
+            </div>
+          </div>
+        `;
+        document.getElementById('backToStudioBtn').addEventListener('click', () => {
+          state.viewerFallbackIframe = false;
+          renderAudioStudio(file);
+        });
+        return;
+      }
+
+      const R = 112;
+      const CIRC = 2 * Math.PI * R;
+
+      body.innerHTML = `
+        <div class="max-w-xl mx-auto flex flex-col items-center justify-center min-h-[68vh] text-center select-none">
+          <!-- Peeking Adjacent Discs + Circular SVG Progress Ring -->
+          <div class="relative w-full max-w-[340px] h-[270px] flex items-center justify-center my-2">
+            ${prevTrack ? `
+              <button id="peekPrevDisc" aria-label="Previous sermon"
+                class="hidden sm:flex absolute left-[-24px] w-20 h-20 rounded-full bg-gradient-to-br ${getServicePalette(prevTrack.service).grad} opacity-35 hover:opacity-70 transition-all items-center justify-center border border-white/20 shadow-xl">
+                <span class="text-[10px] font-bold">${escapeHtml(prevTrack.date.slice(0,5))}</span>
+              </button>
+            ` : ''}
+
+            ${nextTrack ? `
+              <button id="peekNextDisc" aria-label="Next sermon"
+                class="hidden sm:flex absolute right-[-24px] w-20 h-20 rounded-full bg-gradient-to-br ${getServicePalette(nextTrack.service).grad} opacity-35 hover:opacity-70 transition-all items-center justify-center border border-white/20 shadow-xl">
+                <span class="text-[10px] font-bold">${escapeHtml(nextTrack.date.slice(0,5))}</span>
+              </button>
+            ` : ''}
+
+            <!-- Interactive SVG Circular Progress Ring -->
+            <div id="ringHitArea" class="relative w-[256px] h-[256px] cursor-pointer touch-none">
+              <svg viewBox="0 0 260 260" class="w-full h-full -rotate-90">
+                <circle cx="130" cy="130" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6" />
+                <circle id="ringBufferedArc" cx="130" cy="130" r="${R}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"
+                  stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" stroke-linecap="round" />
+                <circle id="ringProgressArc" cx="130" cy="130" r="${R}" fill="none" stroke="${pal.stroke}" stroke-width="7"
+                  stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" stroke-linecap="round" style="filter:drop-shadow(0 0 8px ${pal.stroke});" />
+                <circle id="ringThumb" cx="242" cy="130" r="8.5" fill="#FFFFFF" stroke="${pal.stroke}" stroke-width="3" style="filter:drop-shadow(0 2px 8px rgba(0,0,0,0.45));" />
+              </svg>
+
+              <!-- Glossy Inner Disc -->
+              <div class="absolute inset-[28px] rounded-full bg-gradient-to-br ${pal.grad} p-[3px] shadow-2xl">
+                <div class="w-full h-full rounded-full bg-[#090D1F]/90 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                  <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-white/5 via-transparent to-white/15 pointer-events-none ${state.isPlaying ? 'ring-spin' : 'ring-spin ring-paused'}"></div>
+                  <div id="studioEq" class="flex items-end gap-1 h-7 text-white mb-2 ${state.isPlaying ? 'eq-playing' : ''}">
+                    <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                  </div>
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-white/90">${escapeHtml(file.date)}</span>
+                  <span class="text-[10px] font-semibold text-white/60 mt-0.5 line-clamp-2 max-w-[140px]">${escapeHtml(file.scripture)}</span>
+                </div>
+              </div>
+
+              <!-- Floating Timestamp Pill on Ring Bottom -->
+              <div id="ringTimePill" class="absolute left-1/2 -translate-x-1/2 -bottom-2 px-3 py-1 rounded-full bg-[#0C1226]/95 border border-white/20 text-[11px] font-bold tabular-nums shadow-lg">
+                ${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Title & Speaker -->
+          <div class="mt-4 px-2">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.025em]">${escapeHtml(formatDisplayDate(file.sortDate))} · ${escapeHtml(file.service)}</h2>
+            <p class="text-sm font-medium text-white/70 mt-1">${escapeHtml(speaker)}</p>
+          </div>
+
+          <!-- Primary Tactile Transport Controls -->
+          <div class="mt-6 flex items-center justify-center gap-3 sm:gap-5">
+            <button id="studioShuffleBtn" aria-label="Toggle shuffle" class="tap-target w-11 h-11 rounded-full flex items-center justify-center transition-colors ${state.shuffle ? 'text-sky-300 bg-white/15' : 'text-white/60 hover:bg-white/10'}">
+              <svg class="w-4.5 h-4.5 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </button>
+            <button id="studioPrevBtn" aria-label="Previous service" class="tap-target w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="studioPlayBtn" aria-label="Play or pause" class="tap-target w-16 h-16 rounded-full bg-white text-slate-950 flex items-center justify-center shadow-2xl shadow-white/25 hover:scale-105 transition-transform">
+              <svg id="studioPlayIcon" class="w-7 h-7 ml-1 ${state.isPlaying ? 'hidden' : ''}" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="studioPauseIcon" class="w-7 h-7 ${state.isPlaying ? '' : 'hidden'}" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+            </button>
+            <button id="studioNextBtn" aria-label="Next service" class="tap-target w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button id="studioRepeatBtn" aria-label="Toggle repeat" class="tap-target w-11 h-11 rounded-full flex items-center justify-center transition-colors ${state.repeat ? 'text-sky-300 bg-white/15' : 'text-white/60 hover:bg-white/10'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
+
+          <!-- Secondary Skip, Speed & Sleek Inline Volume Pill -->
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <button id="skipBack15" class="h-9 px-3 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold tabular-nums">-15s</button>
+            <button id="skipFwd15" class="h-9 px-3 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold tabular-nums">+15s</button>
+            <button id="speedBtn" class="h-9 px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold tabular-nums">${state.speed}×</button>
+
+            <div class="h-9 px-3 rounded-full bg-white/10 flex items-center gap-2">
+              <button id="muteBtn" aria-label="Toggle mute" class="text-white/80 hover:text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07"/></svg>
+              </button>
+              <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="${state.muted ? 0 : state.volume}" aria-label="Volume" class="glass-range w-20 sm:w-24" />
+            </div>
+          </div>
+
+          <!-- Subtle Tasteful Fallback Notice ONLY if stream errored or stalled -->
+          ${state.audioError ? `
+            <div class="mt-6 w-full rounded-2xl p-3.5 border border-amber-400/30 bg-amber-500/10 text-center">
+              <p class="text-xs font-medium text-amber-200 mb-2.5">Direct browser streaming is slow or blocked for this large MP3.</p>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button id="retryStreamBtn" class="h-9 px-3.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">Retry Stream</button>
+                <button id="openLocalAudioBtn" class="h-9 px-3.5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">Open Local MP3</button>
+                <button id="useDriveFallbackBtn" class="h-9 px-3.5 rounded-full bg-amber-400 text-slate-950 text-xs font-bold">Use Drive Fallback Player</button>
+              </div>
+            </div>
+          ` : `
+            <button id="openLocalAudioBtn" class="mt-6 text-[11px] font-medium text-white/45 hover:text-white/80 underline underline-offset-2 transition-colors">
+              Already downloaded? Play a local MP3 file
+            </button>
+          `}
+        </div>
+      `;
+
+      // Bind Audio Studio Controls
+      document.getElementById('studioPlayBtn').addEventListener('click', togglePlayPause);
+      document.getElementById('studioPrevBtn').addEventListener('click', () => playAdjacent(-1));
+      document.getElementById('studioNextBtn').addEventListener('click', () => playAdjacent(1));
+      document.getElementById('peekPrevDisc')?.addEventListener('click', () => playAdjacent(-1));
+      document.getElementById('peekNextDisc')?.addEventListener('click', () => playAdjacent(1));
+      document.getElementById('studioShuffleBtn').addEventListener('click', () => { state.shuffle = !state.shuffle; renderAudioStudio(file); });
+      document.getElementById('studioRepeatBtn').addEventListener('click', () => { state.repeat = !state.repeat; audioEl.loop = state.repeat; renderAudioStudio(file); });
+      document.getElementById('skipBack15').addEventListener('click', () => { audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 15); });
+      document.getElementById('skipFwd15').addEventListener('click', () => { if (isFinite(audioEl.duration)) audioEl.currentTime = Math.min(audioEl.duration, (audioEl.currentTime || 0) + 15); });
+      document.getElementById('speedBtn').addEventListener('click', e => {
+        const speeds = [0.75, 1, 1.25, 1.5, 2];
+        state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
+        audioEl.playbackRate = state.speed;
+        e.target.textContent = `${state.speed}×`;
+      });
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        state.muted = !state.muted;
+        audioEl.volume = state.muted ? 0 : state.volume;
+        document.getElementById('volumeSlider').value = state.muted ? 0 : state.volume;
+      });
+      document.getElementById('volumeSlider').addEventListener('input', e => {
+        state.volume = Number(e.target.value);
+        state.muted = state.volume === 0;
+        audioEl.volume = state.volume;
+      });
+
+      document.getElementById('retryStreamBtn')?.addEventListener('click', () => loadAndPlayAudio(file, true));
+      document.getElementById('openLocalAudioBtn')?.addEventListener('click', () => document.getElementById('localAudioInput').click());
+      document.getElementById('useDriveFallbackBtn')?.addEventListener('click', () => {
+        audioEl.pause();
+        state.viewerFallbackIframe = true;
+        renderAudioStudio(file);
+      });
+
+      // Pointer drag scrubbing on Circular SVG Progress Ring
+      const hitArea = document.getElementById('ringHitArea');
+      const seekFromEvent = (ev) => {
+        if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+        const rect = hitArea.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = ev.clientX - cx;
+        const dy = ev.clientY - cy;
+        let angle = Math.atan2(dy, dx) + Math.PI / 2;
+        if (angle < 0) angle += Math.PI * 2;
+        audioEl.currentTime = (angle / (Math.PI * 2)) * audioEl.duration;
+        syncAudioVisuals();
+      };
+      hitArea.addEventListener('pointerdown', ev => {
+        state.isDraggingRing = true;
+        hitArea.setPointerCapture(ev.pointerId);
+        seekFromEvent(ev);
+      });
+      hitArea.addEventListener('pointermove', ev => {
+        if (state.isDraggingRing) seekFromEvent(ev);
+      });
+      hitArea.addEventListener('pointerup', () => { state.isDraggingRing = false; });
+
+      syncAudioVisuals();
+    }
+
+    function togglePlayPause() {
+      if (!state.currentTrack) return;
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    }
+
+    function playAdjacent(delta) {
+      if (!state.currentTrack) return;
+      let target;
+      if (state.shuffle) {
+        target = AUDIO_FILES[Math.floor(Math.random() * AUDIO_FILES.length)];
+      } else {
+        target = getNeighborAudio(delta);
+      }
+      if (target) openFileViewer(target);
+    }
+
+    function syncAudioVisuals() {
+      const dur = audioEl.duration || 0;
+      const cur = audioEl.currentTime || 0;
+      const frac = dur > 0 ? Math.min(1, cur / dur) : 0;
+
+      // Update Circular Ring
+      const arc = document.getElementById('ringProgressArc');
+      const thumb = document.getElementById('ringThumb');
+      const pill = document.getElementById('ringTimePill');
+      const bufArc = document.getElementById('ringBufferedArc');
+
+      const R = 112;
+      const CIRC = 2 * Math.PI * R;
+      if (arc) arc.style.strokeDashoffset = String(CIRC * (1 - frac));
+      if (thumb) {
+        const theta = frac * Math.PI * 2;
+        thumb.setAttribute('cx', String(130 + R * Math.cos(theta)));
+        thumb.setAttribute('cy', String(130 + R * Math.sin(theta)));
+      }
+      if (pill) pill.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (bufArc && dur > 0 && audioEl.buffered.length > 0) {
+        const bufEnd = audioEl.buffered.end(audioEl.buffered.length - 1);
+        bufArc.style.strokeDashoffset = String(CIRC * (1 - Math.min(1, bufEnd / dur)));
+      }
+
+      // Play/Pause Icons & EQ
+      document.getElementById('studioPlayIcon')?.classList.toggle('hidden', state.isPlaying);
+      document.getElementById('studioPauseIcon')?.classList.toggle('hidden', !state.isPlaying);
+      document.getElementById('studioEq')?.classList.toggle('eq-playing', state.isPlaying);
+      document.getElementById('dockDiscEq')?.classList.toggle('eq-playing', state.isPlaying);
+
+      // Mini player hairline
+      const miniBar = document.getElementById('miniProgressBar');
+      if (miniBar) miniBar.style.width = `${frac * 100}%`;
+    }
+
+    function updateMiniPlayer() {
+      const mini = document.getElementById('miniPlayer');
+      if (!state.currentTrack) {
+        mini.classList.add('hidden');
+        return;
+      }
+      mini.classList.remove('hidden');
+      const pal = getServicePalette(state.currentTrack.service);
+      document.getElementById('miniDisc').className = `w-11 h-11 rounded-2xl bg-gradient-to-br ${pal.grad} flex items-center justify-center text-white shrink-0 shadow-md ${state.isPlaying ? 'eq-playing' : ''}`;
+      document.getElementById('miniTitle').textContent = `${formatDisplayDate(state.currentTrack.sortDate)} · ${state.currentTrack.service}`;
+      document.getElementById('miniSubtitle').textContent = state.currentTrack.speaker !== 'Not stated' ? state.currentTrack.speaker : state.currentTrack.scripture;
+      document.getElementById('miniPlayIcon').classList.toggle('hidden', state.isPlaying);
+      document.getElementById('miniPauseIcon').classList.toggle('hidden', !state.isPlaying);
+    }
+
+    // Wire native <audio> events
+    audioEl.addEventListener('playing', () => { clearTimeout(stallTimer); state.isPlaying = true; state.audioError = false; syncAudioVisuals(); updateMiniPlayer(); renderContentList(); });
+    audioEl.addEventListener('canplay', () => { clearTimeout(stallTimer); syncAudioVisuals(); });
+    audioEl.addEventListener('pause', () => { state.isPlaying = false; syncAudioVisuals(); updateMiniPlayer(); renderContentList(); });
+    audioEl.addEventListener('timeupdate', () => { if (!state.isDraggingRing) syncAudioVisuals(); });
+    audioEl.addEventListener('progress', syncAudioVisuals);
+    audioEl.addEventListener('ended', () => { if (!state.repeat) playAdjacent(1); });
+    audioEl.addEventListener('error', () => {
+      clearTimeout(stallTimer);
+      state.isPlaying = false;
+      state.audioError = true;
+      updateMiniPlayer();
+      if (state.viewerOpen && state.viewerFile?.type === 'audio') renderAudioStudio(state.viewerFile);
+    });
+
+    // =========================================================================
+    // 9. FUTURE-PROOF VIDEO VIEWER
+    // =========================================================================
+    async function loadAndShowVideo(file) {
+      renderProgressScreen(file, 'Preparing video stream...', null, formatBytes(file.size));
+      setTimeout(() => {
+        if (!state.viewerOpen || state.viewerFile?.id !== file.id) return;
+        document.getElementById('viewerBody').innerHTML = `
+          <div class="max-w-4xl mx-auto">
+            <div class="rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+              <video controls class="w-full max-h-[72vh]" src="${getDownloadUrl(file)}"></video>
+            </div>
+            <div class="mt-4 flex justify-center gap-2.5">
+              <button id="localVidBtn" class="h-10 px-4 rounded-full bg-white/15 text-xs font-semibold">Open Local Video</button>
+              <a href="${getDriveViewUrl(file)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center h-10 px-4 rounded-full bg-white/10 text-xs font-semibold">Open in Drive</a>
+            </div>
+          </div>
+        `;
+        document.getElementById('localVidBtn')?.addEventListener('click', () => document.getElementById('localVideoInput').click());
+      }, 350);
+    }
+
+    // =========================================================================
+    // 10. GOOGLE DOCS & RAW TXT CLEAN READER (with Progress Screen)
+    // =========================================================================
+    async function loadAndShowDoc(file) {
+      state.docTab = 'clean';
+      if (textCache.has(file.id)) {
+        renderDocOrTxtViewer(file, textCache.get(file.id));
+        return;
+      }
+      renderProgressScreen(file, 'Fetching cleaned Google Doc...', 20, formatBytes(file.size));
+      activeAbortCtrl = new AbortController();
+      try {
+        const res = await fetch(`https://docs.google.com/document/d/${encodeURIComponent(file.id)}/export?format=txt`, { signal: activeAbortCtrl.signal });
+        if (!res.ok) throw new Error('Blocked');
+        const txt = await res.text();
+        if (txt.trim().startsWith('<!DOCTYPE html')) throw new Error('HTML gate');
+        updateProgressDom(100, 'Formatting sermon...', formatBytes(txt.length));
+        textCache.set(file.id, txt);
+        setTimeout(() => { if (state.viewerOpen && state.viewerFile?.id === file.id) renderDocOrTxtViewer(file, txt); }, 180);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        updateProgressDom(100, 'Opening styled document viewer...', formatBytes(file.size));
+        setTimeout(() => { if (state.viewerOpen && state.viewerFile?.id === file.id) renderDocOrTxtViewer(file, null); }, 250);
+      }
+    }
+
+    async function loadAndShowTxt(file) {
+      state.docTab = 'clean';
+      if (textCache.has(file.id)) {
+        renderDocOrTxtViewer(file, textCache.get(file.id));
+        return;
+      }
+      renderProgressScreen(file, 'Loading raw transcript...', 25, formatBytes(file.size));
+      activeAbortCtrl = new AbortController();
+      try {
+        const res = await fetch(getDownloadUrl(file), { signal: activeAbortCtrl.signal });
+        if (!res.ok) throw new Error('Blocked');
+        const txt = await res.text();
+        if (txt.trim().startsWith('<!DOCTYPE html')) throw new Error('HTML gate');
+        updateProgressDom(100, 'Ready to read...', formatBytes(txt.length));
+        textCache.set(file.id, txt);
+        setTimeout(() => { if (state.viewerOpen && state.viewerFile?.id === file.id) renderDocOrTxtViewer(file, txt); }, 180);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        updateProgressDom(100, 'Opening styled transcript preview...', formatBytes(file.size));
+        setTimeout(() => { if (state.viewerOpen && state.viewerFile?.id === file.id) renderDocOrTxtViewer(file, null); }, 250);
+      }
+    }
+
+    function renderDocOrTxtViewer(file, rawText) {
+      const isDoc = file.type === 'doc';
+      const previewUrl = isDoc
+        ? `https://docs.google.com/document/d/${encodeURIComponent(file.id)}/preview?embedded=true`
+        : `https://drive.google.com/file/d/${encodeURIComponent(file.id)}/preview`;
+
+      const body = document.getElementById('viewerBody');
+
+      const tabBarHtml = `
+        <div class="max-w-4xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="inline-flex p-1 rounded-full bg-white/10 border border-white/10">
+            <button id="tabCleanBtn" class="px-4 h-8 rounded-full text-xs font-bold transition-all ${state.docTab === 'clean' ? 'bg-white text-slate-950' : 'text-white/75'}">Clean Reader</button>
+            <button id="tabPreviewBtn" class="px-4 h-8 rounded-full text-xs font-bold transition-all ${state.docTab === 'preview' ? 'bg-white text-slate-950' : 'text-white/75'}">Full Document</button>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${isDoc ? `
+              <a href="https://docs.google.com/document/d/${encodeURIComponent(file.id)}/export?format=pdf" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold inline-flex items-center">PDF</a>
+              <a href="https://docs.google.com/document/d/${encodeURIComponent(file.id)}/export?format=txt" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold inline-flex items-center">TXT</a>
+            ` : ''}
+            <button id="openLocalDocBtn" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Open Local File</button>
+          </div>
+        </div>
+      `;
+
+      let contentHtml = '';
+      if (state.docTab === 'preview') {
+        contentHtml = `
+          <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-white/15 bg-white shadow-2xl">
+            <iframe src="${previewUrl}" class="w-full h-[72vh]" frameborder="0"></iframe>
+          </div>
+        `;
+      } else if (rawText) {
+        const cleaned = rawText.replace(/\r\n/g, '\n').trim();
+        const paras = cleaned.split(/\n{2,}/).filter(Boolean);
+        contentHtml = `
+          <div class="max-w-3xl mx-auto rounded-3xl p-5 sm:p-8 border border-white/12 bg-white/[0.05] backdrop-blur-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/10">
+              <div class="flex items-center gap-1.5">
+                <button id="txtDec" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">A−</button>
+                <button id="txtInc" class="w-8 h-8 rounded-full bg-white/10 text-xs font-bold">A+</button>
+                <button id="txtFont" class="h-8 px-3 rounded-full bg-white/10 text-xs font-semibold">${state.readerSerif ? 'Serif' : 'SF Pro'}</button>
+              </div>
+              <input id="txtFind" type="search" placeholder="Find in text..." class="h-8 px-3 rounded-full bg-white/10 border border-white/10 text-xs focus:outline-none w-40" />
+            </div>
+            <article id="readerArticle" class="${state.readerSerif ? 'font-serif' : 'font-sans'} leading-[1.68] text-white/90" style="font-size:${state.readerFontSize}px">
+              ${paras.map(p => `<p class="mb-4 whitespace-pre-wrap">${escapeHtml(p)}</p>`).join('')}
+            </article>
+          </div>
+        `;
+      } else {
+        // Clean CORS-blocked fallback card with verified metadata + instant Full Document & Local File options
+        contentHtml = `
+          <div class="max-w-3xl mx-auto rounded-3xl p-6 sm:p-8 border border-white/12 bg-white/[0.06] backdrop-blur-xl text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-wider mb-3">${isDoc ? 'Google Doc Metadata' : 'Raw Transcript Details'}</span>
+            <h3 class="text-2xl font-bold tracking-[-0.02em]">${escapeHtml(formatDisplayDate(file.sortDate))} · ${escapeHtml(file.service)}</h3>
+            <p class="text-sm text-white/75 mt-2"><strong>Speaker:</strong> ${escapeHtml(file.speaker)}</p>
+            <p class="text-sm text-sky-300 mt-1"><strong>Scripture:</strong> ${escapeHtml(file.scripture)}</p>
+            <p class="text-xs text-white/55 mt-4 max-w-md mx-auto leading-relaxed">
+              Your browser blocked direct raw-text fetching from Google Drive. Use <strong>Full Document</strong> to read seamlessly inside the site, or download the original file to read in Clean Reader.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              <button id="switchToPreviewBtn" class="h-11 px-5 rounded-full bg-white text-slate-950 text-xs font-bold shadow-lg hover:scale-105 transition-transform">Open Full Document</button>
+              <a href="${getDownloadUrl(file)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center h-11 px-5 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold">Download Original (.${escapeHtml(file.ext)})</a>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = tabBarHtml + contentHtml;
+
+      document.getElementById('tabCleanBtn')?.addEventListener('click', () => { state.docTab = 'clean'; renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('tabPreviewBtn')?.addEventListener('click', () => { state.docTab = 'preview'; renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('switchToPreviewBtn')?.addEventListener('click', () => { state.docTab = 'preview'; renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('openLocalDocBtn')?.addEventListener('click', () => document.getElementById('localTextInput').click());
+
+      document.getElementById('txtDec')?.addEventListener('click', () => { state.readerFontSize = Math.max(13, state.readerFontSize - 1); renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('txtInc')?.addEventListener('click', () => { state.readerFontSize = Math.min(24, state.readerFontSize + 1); renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('txtFont')?.addEventListener('click', () => { state.readerSerif = !state.readerSerif; renderDocOrTxtViewer(file, rawText); });
+      document.getElementById('txtFind')?.addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        const art = document.getElementById('readerArticle');
+        if (!art) return;
+        const paras = rawText.replace(/\r\n/g, '\n').trim().split(/\n{2,}/).filter(Boolean);
+        if (!q) {
+          art.innerHTML = paras.map(p => `<p class="mb-4 whitespace-pre-wrap">${escapeHtml(p)}</p>`).join('');
+          return;
+        }
+        const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        art.innerHTML = paras.map(p => `<p class="mb-4 whitespace-pre-wrap">${escapeHtml(p).replace(re, '<mark class="doc-hit">$1</mark>')}</p>`).join('');
+      });
+    }
+
+    // =========================================================================
+    // 11. INIT & GLOBAL EVENT BINDINGS
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      const isDark = saved ? saved === 'dark' : true; // Default Midnight Glass
+      document.documentElement.classList.toggle('dark', isDark);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderDashboardStats();
+      renderAll();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      });
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        state.nav = 'folders';
+        state.activeFolder = 'audio';
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Segmented < > folder navigation
+      const folderOrder = ['audio', 'docs', 'txt'];
+      const stepFolder = (delta) => {
+        state.nav = 'folders';
+        const i = folderOrder.indexOf(state.activeFolder);
+        state.activeFolder = folderOrder[(i + delta + folderOrder.length) % folderOrder.length];
+        renderAll();
+      };
+      document.getElementById('folderPrevBtn').addEventListener('click', () => stepFolder(-1));
+      document.getElementById('folderNextBtn').addEventListener('click', () => stepFolder(1));
+
+      document.querySelectorAll('[data-jump-folder]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.nav = 'folders';
+          state.activeFolder = btn.dataset.jumpFolder;
+          renderAll();
+        });
+      });
+
+      // Search, Filters, Sort
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderContentList();
+      });
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterService = btn.dataset.filter;
+          renderAll();
+        });
+      });
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderContentList();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.search = '';
+        state.filterService = 'All';
+        document.getElementById('searchInput').value = '';
+        renderAll();
+      });
+
+      // Floating Glass Bottom Nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.nav = btn.dataset.nav;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      document.getElementById('dockNowPlayingBtn').addEventListener('click', () => {
+        const track = state.currentTrack || AUDIO_FILES[0];
+        if (state.currentTrack) {
+          showViewerShell(track);
+          renderAudioStudio(track);
+        } else {
+          openFileViewer(track);
+        }
+      });
+
+      // Mini-Player events
+      document.getElementById('miniPlayer').addEventListener('click', () => {
+        if (!state.currentTrack) return;
+        showViewerShell(state.currentTrack);
+        renderAudioStudio(state.currentTrack);
+      });
+      document.getElementById('miniPlayBtn').addEventListener('click', e => { e.stopPropagation(); togglePlayPause(); });
+      document.getElementById('miniNextBtn').addEventListener('click', e => { e.stopPropagation(); playAdjacent(1); });
+
+      // Viewer close
+      document.getElementById('viewerCloseBtn').addEventListener('click', closeViewer);
+      document.getElementById('viewerBackdrop').addEventListener('click', closeViewer);
+
+      // Local File Helpers
+      document.getElementById('localAudioInput').addEventListener('change', e => {
+        const f = e.target.files?.[0];
+        if (!f || !state.viewerFile) return;
+        const url = URL.createObjectURL(f);
+        blobUrlCache.set(state.viewerFile.id, url);
+        audioEl.src = url;
+        state.audioError = false;
+        state.viewerFallbackIframe = false;
+        renderAudioStudio(state.viewerFile);
+        audioEl.play().catch(() => {});
+      });
+      document.getElementById('localTextInput').addEventListener('change', async e => {
+        const f = e.target.files?.[0];
+        if (!f || !state.viewerFile) return;
+        const txt = await f.text();
+        textCache.set(state.viewerFile.id, txt);
+        state.docTab = 'clean';
+        renderDocOrTxtViewer(state.viewerFile, txt);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && state.viewerOpen) closeViewer();
+      });
+    });
+  </script>
+</body>
+</html>
